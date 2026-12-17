@@ -86,4 +86,5 @@ app.post('/api/portfolios/:id/contact', limit(5), (req, res) => {
 });
 app.get('/p/:id', (req, res) => res.sendFile(path.join(__dirname, 'public', 'view.html')));
 
-app.listen(3000, () => console.log('Running: http://localhost:3000  (SQLite database: portfolio.db)'));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`PortfolioPro running on port ${PORT}`));
