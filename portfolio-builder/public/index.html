@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PortfolioPro - Portfolio Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@400;600&family=Playfair+Display:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head><body>
+
+<div id="auth" hidden><div class="authbox">
+  <h1>🎨 PortfolioPro</h1><p style="margin:0 0 10px;text-align:left">Create stunning portfolios for students, businesses & professionals.</p>
+  <div id="nameRow" hidden><label>Full name</label><input id="a_name"></div>
+  <label>Email</label><input id="a_email" type="email"><label>Password</label><input id="a_pass" type="password" onkeydown="if(event.key==='Enter')doAuth()">
+  <button id="a_btn" onclick="doAuth()">Login</button>
+  <p id="a_sw">New here? <a onclick="swAuth()">Create account</a></p>
+</div></div>
+
+<div id="app" hidden>
+  <div class="top"><b>🎨 PortfolioPro</b><span id="who"></span>
+    <button class="alt" onclick="dash()">My Portfolios</button><button class="alt" onclick="msgs()">Messages</button><button class="alt" onclick="logout()">Logout</button></div>
+  <div class="app">
+    <div class="panel">
+      <div class="tabs"><button class="on" data-t="c">Content</button><button data-t="d">Design</button><button data-t="s">Sections</button></div>
+      <div class="tab on" id="tab_c">
+        <small>Projects/Services: <b>Title | Detail | Link</b> · Experience: <b>Role | Place | Years</b> · Skills: <b>React:90, CSS:80</b> (har item alag line / comma)</small>
+        <label>Portfolio Type</label><select id="type"><option value="student">Student</option><option value="business">Business</option><option value="professional" selected>Professional</option></select>
+        <label>Name / Business Name</label><input id="name"><label>Title / Tagline</label><input id="title">
+        <label>About</label><textarea id="about" rows="3"></textarea>
+        <label>Photo / Logo URL (https://...)</label><input id="photo">
+        <label>Email</label><input id="email"><label>Phone</label><input id="phone"><label>Location</label><input id="location">
+        <label>Profile Link</label><input id="link">
+        <label>Skills (comma separated)</label><input id="skills">
+        <label>Projects / Our Work</label><textarea id="projects" rows="3"></textarea>
+        <label>Experience / Journey</label><textarea id="experience" rows="3"></textarea>
+        <label>Education / Certifications</label><textarea id="education" rows="3"></textarea>
+        <label>Services / Achievements</label><textarea id="services" rows="3"></textarea>
+      </div>
+      <div class="tab" id="tab_d">
+        <label>Layout</label><select id="layout"><option value="modern">Modern (gradient hero)</option><option value="minimal">Minimal (clean)</option><option value="split">Split (sidebar)</option></select>
+        <label>Font</label><select id="font"><option value="Inter">Inter</option><option value="Poppins">Poppins</option><option value="Playfair">Playfair (elegant)</option><option value="Space">Space Grotesk (techy)</option></select>
+        <label>Theme color</label><div class="sw" id="sw"></div><input type="color" id="color" value="#2563eb">
+        <label class="chk"><input type="checkbox" id="dark"> Dark mode</label>
+      </div>
+      <div class="tab" id="tab_s"><label>Show / hide sections</label>
+        <label class="chk"><input type="checkbox" id="s_services" checked> Services / Achievements</label>
+        <label class="chk"><input type="checkbox" id="s_projects" checked> Projects</label>
+        <label class="chk"><input type="checkbox" id="s_experience" checked> Experience</label>
+        <label class="chk"><input type="checkbox" id="s_education" checked> Education</label>
+        <label class="chk"><input type="checkbox" id="s_contact" checked> Contact form</label></div>
+      <div id="linkbar"></div>
+      <div class="actions"><button onclick="save()">💾 Save & Publish</button><button class="ghost" onclick="sample()">✨ Sample</button><button class="ghost" onclick="download()">⬇ HTML</button><button class="ghost" onclick="newP()">➕ New</button></div>
+    </div>
+    <div class="stage" id="stage"><div class="dev"><button class="ghost" onclick="dev(0)">🖥 Desktop</button><button class="ghost" onclick="dev(1)">📱 Mobile</button></div><div id="preview"></div></div>
+  </div>
+</div>
+<div id="modal" hidden onclick="if(event.target===this)closeM()"><div class="mbox"><button class="x ghost" onclick="closeM()">✕</button><div id="mbody"></div></div></div>
+<div id="toast"></div>
+<script src="/render.js"></script><script src="/app.js"></script></body></html>

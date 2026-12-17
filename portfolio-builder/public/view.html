@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@400;600&family=Playfair+Display:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head>
+<body><div id="out" style="padding:14px">Loading...</div><script src="/render.js"></script>
+<script>
+const id = location.pathname.split('/').pop();
+fetch('/api/portfolios/' + id).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+  document.title = d.name + ' | Portfolio';
+  const o = document.getElementById('out'); o.style.padding = '0'; o.innerHTML = render(d, id);
+  fetch('/api/portfolios/' + id + '/view', { method: 'POST' });
+}).catch(() => document.getElementById('out').textContent = 'Portfolio not found.');
+document.addEventListener('submit', async e => {
+  const f = e.target; if (!f.classList.contains('cf')) return; e.preventDefault();
+  const m = f.querySelector('.fm'), b = f.querySelector('button'); b.disabled = true;
+  try {
+    const r = await fetch('/api/portfolios/' + f.dataset.id + '/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error);
+    m.style.color = '#16a34a'; m.textContent = '✅ Message sent!'; f.reset();
+  } catch (err) { m.style.color = '#dc2626'; m.textContent = '❌ ' + err.message; }
+  b.disabled = false;
+});
+</script></body></html>

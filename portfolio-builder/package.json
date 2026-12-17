@@ -1,0 +1,1 @@
+{"name":"portfolio-builder","version":"2.0.0","main":"server.js","scripts":{"start":"node --no-warnings server.js"},"engines":{"node":">=22.5.0"},"dependencies":{"express":"^4.19.2"}}
